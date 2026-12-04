@@ -35,7 +35,7 @@ jobs:
         run: npm run typecheck
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps ${{ matrix.project == 'firefox' && 'firefox' || 'chromium' }}
+        run: npx playwright install --with-deps chromium ${{ matrix.project == 'firefox' && 'firefox' || '' }}
 
       - name: Run tests (${{ matrix.project }})
         run: npx playwright test --project=${{ matrix.project }}
