@@ -1,0 +1,25 @@
+{
+  "name": "qa-portfolio-playwright",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript UI test suite for saucedemo.com, with an AI-assisted (Claude Code) QA workflow",
+  "author": "Dmytro Mesha",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --headed --project=chromium",
+    "report": "allure generate allure-results --clean && allure open allure-report",
+    "typecheck": "tsc --noEmit",
+    "report:generate": "allure generate allure-results --clean",
+    "clean": "node -e \"for (const d of ['allure-results','allure-report','test-results','playwright-report']) require('fs').rmSync(d,{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "allure": "^3.33.0",
+    "allure-js-commons": "^3.15.0",
+    "allure-playwright": "^3.15.0",
+    "typescript": "^7.0.2"
+  }
+}
