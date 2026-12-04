@@ -1,5 +1,11 @@
 # QA portfolio — Playwright + TypeScript
 
+[![Playwright tests](https://github.com/dmmesha/qa-portfolio/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/dmmesha/qa-portfolio/actions/workflows/playwright.yml)
+[![Allure report](https://img.shields.io/badge/Allure-live%20report-orange)](https://dmmesha.github.io/qa-portfolio/)
+![Playwright](https://img.shields.io/badge/Playwright-TypeScript-2EAD33?logo=playwright)
+
+**📊 Live test report:** https://dmmesha.github.io/qa-portfolio/ — updated on every push to `main` and every weekday morning.
+
 UI test suite for [saucedemo.com](https://www.saucedemo.com) (a public demo shop), plus the AI-assisted workflow I use to design and write tests with Claude Code.
 
 My production work is under NDA, so this repo shows the same approach on a public site: how I structure a framework, what I choose to automate, and how I use AI without handing it the judgement.
@@ -37,9 +43,9 @@ npm run clean            # remove old results before a fresh run
 
 ## Reporting — Allure
 
-Tests write results with `allure-playwright`; [Allure 3](https://allurereport.org/) builds the report (no Java needed, it installs with npm).
+Tests write results with `allure-playwright`; [Allure 3](https://allurereport.org/) builds the report (no Java needed, it installs with npm). The latest report from CI is always at **https://dmmesha.github.io/qa-portfolio/**.
 
-- **Grouping:** every test gets an epic, a feature (Login / Inventory / Checkout / Known defects), an owner and the browser it ran on — set once in an auto fixture in `fixtures/test.ts`, not repeated in specs.
+- **Grouping:** every test gets an epic, a feature (Login / Inventory / Checkout / Known defects) and an owner — set once in an auto fixture in `fixtures/test.ts`, not repeated in specs. The browser comes from the Playwright project it ran in.
 - **Severity:** tests tagged `@smoke` are marked *critical* automatically.
 - **Steps:** Playwright actions show up as steps, so a failure reads like a bug report.
 - **On failure:** screenshot, video and Playwright trace are attached to the test.
